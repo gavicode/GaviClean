@@ -1,16 +1,34 @@
-<p align="center">
-  <img src="assets/cover.png" alt="OtimizaPC · Verde Terminal cover" width="100%" />
-</p>
+<p align="center"><img src="assets/gavi/cover-pt.png" alt="GaviClean" width="100%"></p>
 
-[🇺🇸 English](README.md) | **🇧🇷 Português**
+<h1 align="center">GaviClean</h1>
+<p align="center"><b>Limpa e otimiza o Windows com segurança: mostra tudo antes de apagar.</b></p>
 
-# ⚡ OtimizaPC: limpeza segura do Windows
+<div align="center">
 
-[![Windows Build](https://github.com/gavicode/OtimizaPC/actions/workflows/build.yml/badge.svg)](https://github.com/gavicode/OtimizaPC/actions/workflows/build.yml)
+[![Windows Build](https://github.com/gavicode/GaviClean/actions/workflows/build.yml/badge.svg)](https://github.com/gavicode/GaviClean/actions/workflows/build.yml)
 [![.NET 8](https://img.shields.io/badge/.NET-8.0-512BD4.svg)](https://dotnet.microsoft.com/)
 [![WPF](https://img.shields.io/badge/UI-WPF%20(MVVM)-0078D4.svg)](https://learn.microsoft.com/dotnet/desktop/wpf/)
 [![C#](https://img.shields.io/badge/Linguagem-C%23-239120.svg)](https://learn.microsoft.com/dotnet/csharp/)
 [![Licença: Apache-2.0](https://img.shields.io/badge/licen%C3%A7a-Apache_2.0-green.svg)](LICENSE)
+
+</div>
+
+<p align="center"><a href="README.md">English</a> · <b>Português</b></p>
+
+## ▶ Veja funcionando
+
+<a href="https://gavicode.github.io/assets/video/otimizapc.mp4"><img src="assets/gavi/demo.gif" alt="GaviClean demo" width="100%"></a>
+
+<sub>Clique para ver o vídeo completo · dados 100% fictícios</sub>
+
+## Em 30 segundos
+
+| | |
+|---|---|
+| **A dor** | Programas de limpeza apagam no escuro e às vezes quebram o Windows. |
+| **O que faz** | App desktop que mostra o que vai sair, cria ponto de restauração e acha arquivos duplicados. |
+| **O resultado** | Zero exclusão cega: tudo é visto antes e pode ser desfeito. |
+| **Para quem é** | Quem precisa liberar espaço e acelerar o PC sem medo de quebrar o sistema. |
 
 Aplicativo para Windows, em tema escuro, que **libera espaço em disco e mostra a saúde do computador**. Feito em C# com .NET 8 e WPF.
 
@@ -18,7 +36,7 @@ Aplicativo para Windows, em tema escuro, que **libera espaço em disco e mostra 
 
 ## Para que serve
 
-A maioria dos "otimizadores" apaga coisas sem mostrar o quê, mexe em configurações escondidas e às vezes quebra o sistema. O OtimizaPC foi feito ao contrário: **nada é apagado sem você ver antes**, e dá para criar um ponto de restauração com um clique antes de qualquer ajuste.
+A maioria dos "otimizadores" apaga coisas sem mostrar o quê, mexe em configurações escondidas e às vezes quebra o sistema. O GaviClean foi feito ao contrário: **nada é apagado sem você ver antes**, e dá para criar um ponto de restauração com um clique antes de qualquer ajuste.
 
 ## O que você ganha
 

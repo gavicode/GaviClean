@@ -1,16 +1,34 @@
-<p align="center">
-  <img src="assets/cover.png" alt="OtimizaPC · Verde Terminal cover" width="100%" />
-</p>
+<p align="center"><img src="assets/gavi/cover-en.png" alt="GaviClean" width="100%"></p>
 
-**🇺🇸 English** | [🇧🇷 Português](README.pt-BR.md)
+<h1 align="center">GaviClean</h1>
+<p align="center"><b>Cleans and speeds up Windows safely: shows everything before deleting.</b></p>
 
-# ⚡ OtimizaPC
+<div align="center">
 
-[![Windows Build](https://github.com/gavicode/OtimizaPC/actions/workflows/build.yml/badge.svg)](https://github.com/gavicode/OtimizaPC/actions/workflows/build.yml)
+[![Windows Build](https://github.com/gavicode/GaviClean/actions/workflows/build.yml/badge.svg)](https://github.com/gavicode/GaviClean/actions/workflows/build.yml)
 [![.NET 8](https://img.shields.io/badge/.NET-8.0-512BD4.svg)](https://dotnet.microsoft.com/)
 [![WPF](https://img.shields.io/badge/UI-WPF%20(MVVM)-0078D4.svg)](https://learn.microsoft.com/dotnet/desktop/wpf/)
 [![C#](https://img.shields.io/badge/Language-C%23-239120.svg)](https://learn.microsoft.com/dotnet/csharp/)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-green.svg)](LICENSE)
+
+</div>
+
+<p align="center"><b>English</b> · <a href="README.pt-BR.md">Português</a></p>
+
+## ▶ See it working
+
+<a href="https://gavicode.github.io/assets/video/otimizapc.mp4"><img src="assets/gavi/demo.gif" alt="GaviClean demo" width="100%"></a>
+
+<sub>Click to watch the full video · 100% fictional data</sub>
+
+## In 30 seconds
+
+| | |
+|---|---|
+| **The problem** | Cleanup tools delete blindly and sometimes break Windows. |
+| **What it does** | Desktop app that previews what goes, creates a restore point and finds duplicate files. |
+| **The result** | Zero blind deletion: everything is seen first and can be undone. |
+| **Who it's for** | Anyone who needs to free space and speed up a PC without breaking it. |
 
 A native, dark-mode **Windows desktop system optimizer and disk utility** built with **.NET 8 & WPF (MVVM)**. Designed around strict safety guardrails: nothing is ever deleted without explicit user review, every background scan runs asynchronously off the UI thread, and System Restore Points can be created in one click before applying system tweaks.
 
@@ -20,7 +38,7 @@ A native, dark-mode **Windows desktop system optimizer and disk utility** built 
 
 Most "PC optimizers" delete things without saying what, change hidden settings and sometimes break Windows.
 
-OtimizaPC works the other way around: **nothing is deleted before you see it**, and you can create a restore point with one click before any change.
+GaviClean works the other way around: **nothing is deleted before you see it**, and you can create a restore point with one click before any change.
 
 **What you gain**
 

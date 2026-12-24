@@ -9,8 +9,8 @@ Thank you for contributing to **OtimizaPC**!
 - **Architecture:** WPF + MVVM (`Views` ↔ `ViewModels` ↔ `Services`) using `CommunityToolkit.Mvvm`
 
 ```bash
-git clone https://github.com/gavicode/OtimizaPC.git
-cd OtimizaPC
+git clone https://github.com/gavicode/GaviClean.git
+cd GaviClean
 dotnet restore OtimizaPC.sln
 dotnet build OtimizaPC.sln -c Release
 ```
