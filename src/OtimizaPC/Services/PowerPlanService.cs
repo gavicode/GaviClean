@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using System.Text.RegularExpressions;
+using OtimizaPC.Helpers;
 using OtimizaPC.Models;
 
 namespace OtimizaPC.Services;
@@ -28,7 +29,7 @@ public partial class PowerPlanService
 
     private static string ExecutarPowercfg(string argumentos)
     {
-        var info = new ProcessStartInfo("powercfg", argumentos)
+        var info = new ProcessStartInfo(ProgramasDoWindows.Powercfg, argumentos)
         {
             RedirectStandardOutput = true,
             UseShellExecute = false,

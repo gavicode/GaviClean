@@ -27,7 +27,7 @@
 |---|---|
 | **A dor** | Programas de limpeza apagam no escuro e às vezes quebram o Windows. |
 | **O que faz** | App desktop que mostra o que vai sair, cria ponto de restauração e acha arquivos duplicados. |
-| **O resultado** | Zero exclusão cega: tudo é visto antes e pode ser desfeito. |
+| **O resultado** | Zero exclusão cega: tudo é visto antes, e um ponto de restauração protege as configurações do Windows. |
 | **Para quem é** | Quem precisa liberar espaço e acelerar o PC sem medo de quebrar o sistema. |
 
 Aplicativo para Windows, em tema escuro, que **libera espaço em disco e mostra a saúde do computador**. Feito em C# com .NET 8 e WPF.

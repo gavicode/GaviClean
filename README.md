@@ -27,7 +27,7 @@
 |---|---|
 | **The problem** | Cleanup tools delete blindly and sometimes break Windows. |
 | **What it does** | Desktop app that previews what goes, creates a restore point and finds duplicate files. |
-| **The result** | Zero blind deletion: everything is seen first and can be undone. |
+| **The result** | Zero blind deletion: everything is seen first, and a restore point protects the Windows settings. |
 | **Who it's for** | Anyone who needs to free space and speed up a PC without breaking it. |
 
 A native, dark-mode **Windows desktop system optimizer and disk utility** built with **.NET 8 & WPF (MVVM)**. Designed around strict safety guardrails: nothing is ever deleted without explicit user review, every background scan runs asynchronously off the UI thread, and System Restore Points can be created in one click before applying system tweaks.

@@ -105,6 +105,66 @@ public static class FileSystemHelper
         return (total, ultima);
     }
 
+    /// <summary>
+    /// Endereço real de uma pasta, com todos os atalhos (junções e links simbólicos) do caminho
+    /// resolvidos. Null quando não dá para saber.
+    /// </summary>
+    public static string? CaminhoReal(string pasta) => CaminhoReal(pasta, saltos: 0);
+
+    private static bool MesmaPasta(string a, string b) =>
+        string.Equals(Path.TrimEndingDirectorySeparator(a), Path.TrimEndingDirectorySeparator(b), StringComparison.OrdinalIgnoreCase);
+
+    private static string? CaminhoReal(string pasta, int saltos)
+    {
+        try
+        {
+            var completo = Path.TrimEndingDirectorySeparator(Path.GetFullPath(pasta));
+            var pai = Path.GetDirectoryName(completo);
+            if (pai == null) return completo; // raiz do disco
+
+            var destino = new DirectoryInfo(completo).ResolveLinkTarget(returnFinalTarget: true);
+            // Um disco montado nesta pasta pode responder com a própria pasta: aí ela já é o endereço real.
+            if (destino != null && !MesmaPasta(destino.FullName, completo))
+                return saltos < 40 ? CaminhoReal(destino.FullName, saltos + 1) : null;
+
+            var paiReal = CaminhoReal(pai, saltos);
+            return paiReal == null ? null : Path.Combine(paiReal, Path.GetFileName(completo));
+        }
+        catch (IOException) { return null; }
+        catch (UnauthorizedAccessException) { return null; }
+    }
+
+    /// <summary>
+    /// Confere, logo antes de apagar, se a pasta de um item ainda é a mesma da varredura: a raiz continua
+    /// no mesmo endereço real e nenhuma pasta entre ela e o item virou atalho. Se algo foi trocado depois
+    /// da varredura, apagar por esse caminho atingiria outro lugar do disco - grave com o programa elevado.
+    /// </summary>
+    public static bool ContinuaNoMesmoLugar(string raiz, string? raizRealNaVarredura, string pastaDoItem)
+    {
+        if (raizRealNaVarredura == null) return false;
+
+        var limite = Path.TrimEndingDirectorySeparator(Path.GetFullPath(raiz));
+        var pasta = Path.TrimEndingDirectorySeparator(Path.GetFullPath(pastaDoItem));
+
+        while (pasta.Length > limite.Length)
+        {
+            try
+            {
+                if (File.GetAttributes(pasta).HasFlag(FileAttributes.ReparsePoint))
+                    return false;
+            }
+            catch (IOException) { return false; }
+            catch (UnauthorizedAccessException) { return false; }
+
+            var pai = Path.GetDirectoryName(pasta);
+            if (pai == null) return false;
+            pasta = pai;
+        }
+
+        return string.Equals(pasta, limite, StringComparison.OrdinalIgnoreCase)
+            && string.Equals(CaminhoReal(limite), raizRealNaVarredura, StringComparison.OrdinalIgnoreCase);
+    }
+
     public static bool TentarExcluirArquivo(string caminho)
     {
         try

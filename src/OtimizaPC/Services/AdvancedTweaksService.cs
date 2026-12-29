@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using Microsoft.Win32;
+using OtimizaPC.Helpers;
 
 namespace OtimizaPC.Services;
 
@@ -58,7 +59,7 @@ public class AdvancedTweaksService
     {
         return await Task.Run(() =>
         {
-            var info = new ProcessStartInfo("powercfg", ativar ? "/hibernate on" : "/hibernate off")
+            var info = new ProcessStartInfo(ProgramasDoWindows.Powercfg, ativar ? "/hibernate on" : "/hibernate off")
             {
                 UseShellExecute = false,
                 RedirectStandardOutput = true,

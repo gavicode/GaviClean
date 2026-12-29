@@ -124,7 +124,7 @@ public class SystemMaintenanceService
     {
         return await Task.Run(() =>
         {
-            var info = new ProcessStartInfo("defrag.exe", $"{letraUnidade} /O")
+            var info = new ProcessStartInfo(ProgramasDoWindows.Defrag, $"{letraUnidade} /O")
             {
                 UseShellExecute = false,
                 RedirectStandardOutput = true,

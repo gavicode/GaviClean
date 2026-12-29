@@ -19,6 +19,7 @@ public class CleanupService
         await Task.Run(() =>
         {
             categoria.ArquivosEncontrados.Clear();
+            categoria.RaizesVarridas.Clear();
             long total = 0;
             int quantidade = 0;
 
@@ -41,6 +42,7 @@ public class CleanupService
                 {
                     foreach (var caminhoReal in CleanupDefinitions.ExpandirCaminho(caminhoDefinido))
                     {
+                        categoria.RaizesVarridas[caminhoReal] = FileSystemHelper.CaminhoReal(caminhoReal);
                         foreach (var arquivo in FileSystemHelper.EnumerarArquivosComSeguranca(caminhoReal, ct))
                         {
                             if (!PassaFiltros(arquivo, categoria.Definicao)) continue;
@@ -89,6 +91,12 @@ public class CleanupService
                 foreach (var caminhoArquivo in categoria.ArquivosEncontrados)
                 {
                     ct.ThrowIfCancellationRequested();
+                    if (!ContinuaNoMesmoLugar(categoria, Path.GetDirectoryName(caminhoArquivo)))
+                    {
+                        resultado.ArquivosComFalha++;
+                        continue;
+                    }
+
                     long tamanho = 0;
                     try { tamanho = new FileInfo(caminhoArquivo).Length; } catch (IOException) { }
 
@@ -158,6 +166,10 @@ public class CleanupService
         return true;
     }
 
+    private static bool ContinuaNoMesmoLugar(CleanupCategory categoria, string? pasta) =>
+        !string.IsNullOrEmpty(pasta) &&
+        categoria.RaizesVarridas.Any(raiz => FileSystemHelper.ContinuaNoMesmoLugar(raiz.Key, raiz.Value, pasta));
+
     private static void RemoverPastasVaziasResultantes(CleanupCategory categoria)
     {
         var pastas = categoria.ArquivosEncontrados
@@ -170,7 +182,7 @@ public class CleanupService
         {
             try
             {
-                if (Directory.Exists(pasta) && !Directory.EnumerateFileSystemEntries(pasta!).Any())
+                if (Directory.Exists(pasta) && ContinuaNoMesmoLugar(categoria, pasta) && !Directory.EnumerateFileSystemEntries(pasta!).Any())
                     Directory.Delete(pasta!);
             }
             catch (IOException) { }

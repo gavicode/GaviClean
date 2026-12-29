@@ -44,4 +44,7 @@ public partial class CleanupCategory : ObservableObject
     public string Descricao => Definicao.Descricao;
 
     public List<string> ArquivosEncontrados { get; } = new();
+
+    /// <summary>Pastas varridas e o endereço real de cada uma naquela hora.</summary>
+    public Dictionary<string, string?> RaizesVarridas { get; } = new(StringComparer.OrdinalIgnoreCase);
 }

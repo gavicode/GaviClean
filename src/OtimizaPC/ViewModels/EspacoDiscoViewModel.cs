@@ -110,7 +110,7 @@ public partial class EspacoDiscoViewModel : ObservableObject
         if (item == null) return;
         try
         {
-            Process.Start("explorer.exe", $"/select,\"{item.CaminhoCompleto}\"");
+            Process.Start(ProgramasDoWindows.Explorer, $"/select,\"{item.CaminhoCompleto}\"");
         }
         catch (System.ComponentModel.Win32Exception) { }
     }
